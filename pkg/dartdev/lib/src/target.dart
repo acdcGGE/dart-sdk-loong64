@@ -62,6 +62,7 @@ final class Target implements Comparable<Target> {
   static const linuxArm = Target._(Abi.linuxArm);
   static const linuxArm64 = Target._(Abi.linuxArm64);
   static const linuxIA32 = Target._(Abi.linuxIA32);
+  static const linuxLoong64 = Target._(Abi.linuxLoong64);
   static const linuxRiscv32 = Target._(Abi.linuxRiscv32);
   static const linuxRiscv64 = Target._(Abi.linuxRiscv64);
   static const linuxX64 = Target._(Abi.linuxX64);
@@ -85,6 +86,7 @@ final class Target implements Comparable<Target> {
     linuxArm,
     linuxArm64,
     linuxIA32,
+    linuxLoong64,
     linuxRiscv32,
     linuxRiscv64,
     linuxX64,
@@ -127,6 +129,7 @@ final class Target implements Comparable<Target> {
     Abi.linuxArm: OS.linux,
     Abi.linuxArm64: OS.linux,
     Abi.linuxIA32: OS.linux,
+    Abi.linuxLoong64: OS.linux,
     Abi.linuxRiscv32: OS.linux,
     Abi.linuxRiscv64: OS.linux,
     Abi.linuxX64: OS.linux,
