@@ -13,6 +13,7 @@
 #     dart tools/manage_deps.dart bump third_party/pkg/dart_style
 
 allowed_hosts = [
+  'github.com',
   'android.googlesource.com',
   'boringssl.googlesource.com',
   'chrome-infra-packages.appspot.com',
@@ -105,7 +106,7 @@ vars = {
 
   # Prefer to use hashes of binaryen that have been reviewed & rolled into g3.
   "binaryen_rev" : "1c0c9f3836e858e01c4f94ac2e5a936d16a6ba1d",
-  "boringssl_rev": "c7eb007fd10627f1abb41a3e368b85e24cd20af9",
+  "boringssl_rev": "3566ab29e757ee418abe9c23699a966ec0899bd9",
   "browser-compat-data_tag": "ac8cae697014da1ff7124fba33b0b4245cc6cd1b", # v1.0.22
   "cpu_features_rev": "936b9ab5515dead115606559502e3864958f7f6e",
   "devtools_rev": "85f945ac99379d64d4df6f67d9b011e4cc418e7e",
@@ -285,7 +286,7 @@ deps = {
       Var("llvm_git") + "/llvm-project/libc" + "@" + Var("libc_rev"),
 
   Var("dart_root") + "/third_party/boringssl/src":
-      "https://boringssl.googlesource.com/boringssl.git" +
+      "https://github.com/acdcGGE/boringssl.git" +
       "@" + Var("boringssl_rev"),
 
   Var("dart_root") + "/third_party/binaryen/src" :
