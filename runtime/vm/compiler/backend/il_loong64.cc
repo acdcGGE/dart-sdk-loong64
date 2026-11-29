@@ -2540,9 +2540,7 @@ void OneByteStringFromCharCodeInstr::EmitNativeCode(
   __ Load(result,
           compiler::Address(THR, Thread::predefined_symbols_address_offset()));
   __ AddShifted(TMP, result, char_code, kWordSizeLog2 - kSmiTagSize);
-  __ Load(result,
-          compiler::Address(TMP,
-                            Symbols::kNullCharCodeSymbolOffset * kWordSize));
+  __ Load(result, compiler::Address(TMP, 0));
 }
 
 LocationSummary* StringToCharCodeInstr::MakeLocationSummary(Zone* zone,

@@ -668,8 +668,7 @@ void AsmIntrinsifier::StringBaseCharAt(Assembler* assembler,
   __ BranchIf(GE, normal_ir_body, Assembler::kNearJump);
   __ Load(A0, Address(THR, target::Thread::predefined_symbols_address_offset()));
   __ AddShifted(A0, A0, A1, target::kWordSizeLog2);
-  __ Load(A0, Address(A0, target::Symbols::kNullCharCodeSymbolOffset *
-                              target::kWordSize));
+  __ Load(A0, Address(A0, 0));
   __ ret();
 
   __ Bind(&try_two_byte_string);
@@ -684,8 +683,7 @@ void AsmIntrinsifier::StringBaseCharAt(Assembler* assembler,
   __ BranchIf(GE, normal_ir_body, Assembler::kNearJump);
   __ Load(A0, Address(THR, target::Thread::predefined_symbols_address_offset()));
   __ AddShifted(A0, A0, A1, target::kWordSizeLog2);
-  __ Load(A0, Address(A0, target::Symbols::kNullCharCodeSymbolOffset *
-                              target::kWordSize));
+  __ Load(A0, Address(A0, 0));
   __ ret();
 
   __ Bind(normal_ir_body);
