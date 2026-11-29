@@ -6825,9 +6825,10 @@ static constexpr dart::compiler::target::word Code_entry_point_offset[] = {
     0x8, 0x18, 0x10, 0x20};
 static constexpr dart::compiler::target::word
     Thread_write_barrier_wrappers_thread_offset[] = {
-        -1,    -1,    -1,    -1, -1, 0x5d8, 0x5e0, -1,    -1,    -1,    0x5e8,
-        0x5f0, 0x5f8, -1,    -1, -1, 0x600, 0x608, 0x610, 0x618, 0x620, 0x628,
-        0x630, 0x638, 0x640, -1, -1, -1,    0x648, 0x650, 0x658, 0x660};
+        -1, -1, -1, -1, 0x5d8, 0x5e0, 0x5e8, -1, -1, -1,
+        0x5f0, 0x5f8, 0x600, 0x608, -1, 0x610, 0x618, 0x620, 0x628, 0x630,
+        0x638, -1, -1, 0x640, -1, 0x648, -1, 0x650, 0x658, -1,
+        0x660, -1};
 static constexpr dart::compiler::target::word AbstractType_InstanceSize = 0x28;
 static constexpr dart::compiler::target::word ApiError_InstanceSize = 0x10;
 static constexpr dart::compiler::target::word Array_header_size = 0x18;
@@ -14551,9 +14552,10 @@ static constexpr dart::compiler::target::word Code_entry_point_offset[] = {
     0x8, 0x18, 0x10, 0x20};
 static constexpr dart::compiler::target::word
     Thread_write_barrier_wrappers_thread_offset[] = {
-        -1,    -1,    -1,    -1, -1, 0x5d8, 0x5e0, -1,    -1,    -1,    0x5e8,
-        0x5f0, 0x5f8, -1,    -1, -1, 0x600, 0x608, 0x610, 0x618, 0x620, 0x628,
-        0x630, 0x638, 0x640, -1, -1, -1,    0x648, 0x650, 0x658, 0x660};
+        -1, -1, -1, -1, 0x5d8, 0x5e0, 0x5e8, -1, -1, -1,
+        0x5f0, 0x5f8, 0x600, 0x608, -1, 0x610, 0x618, 0x620, 0x628, 0x630,
+        0x638, -1, -1, 0x640, -1, 0x648, -1, 0x650, 0x658, -1,
+        0x660, -1};
 static constexpr dart::compiler::target::word AbstractType_InstanceSize = 0x28;
 static constexpr dart::compiler::target::word ApiError_InstanceSize = 0x10;
 static constexpr dart::compiler::target::word Array_header_size = 0x18;
@@ -22109,9 +22111,10 @@ static constexpr dart::compiler::target::word AOT_Code_entry_point_offset[] = {
     0x8, 0x18, 0x10, 0x20};
 static constexpr dart::compiler::target::word
     AOT_Thread_write_barrier_wrappers_thread_offset[] = {
-        -1,    -1,    -1,    -1, -1, 0x5d8, 0x5e0, -1,    -1,    -1,    0x5e8,
-        0x5f0, 0x5f8, -1,    -1, -1, 0x600, 0x608, 0x610, 0x618, 0x620, 0x628,
-        0x630, 0x638, 0x640, -1, -1, -1,    0x648, 0x650, 0x658, 0x660};
+        -1, -1, -1, -1, 0x5d8, 0x5e0, 0x5e8, -1, -1, -1,
+        0x5f0, 0x5f8, 0x600, 0x608, -1, 0x610, 0x618, 0x620, 0x628, 0x630,
+        0x638, -1, -1, 0x640, -1, 0x648, -1, 0x650, 0x658, -1,
+        0x660, -1};
 static constexpr dart::compiler::target::word AOT_AbstractType_InstanceSize =
     0x28;
 static constexpr dart::compiler::target::word AOT_ApiError_InstanceSize = 0x10;
@@ -29724,9 +29727,10 @@ static constexpr dart::compiler::target::word AOT_Code_entry_point_offset[] = {
     0x8, 0x18, 0x10, 0x20};
 static constexpr dart::compiler::target::word
     AOT_Thread_write_barrier_wrappers_thread_offset[] = {
-        -1,    -1,    -1,    -1, -1, 0x5d8, 0x5e0, -1,    -1,    -1,    0x5e8,
-        0x5f0, 0x5f8, -1,    -1, -1, 0x600, 0x608, 0x610, 0x618, 0x620, 0x628,
-        0x630, 0x638, 0x640, -1, -1, -1,    0x648, 0x650, 0x658, 0x660};
+        -1, -1, -1, -1, 0x5d8, 0x5e0, 0x5e8, -1, -1, -1,
+        0x5f0, 0x5f8, 0x600, 0x608, -1, 0x610, 0x618, 0x620, 0x628, 0x630,
+        0x638, -1, -1, 0x640, -1, 0x648, -1, 0x650, 0x658, -1,
+        0x660, -1};
 static constexpr dart::compiler::target::word AOT_AbstractType_InstanceSize =
     0x28;
 static constexpr dart::compiler::target::word AOT_ApiError_InstanceSize = 0x10;
