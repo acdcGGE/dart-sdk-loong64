@@ -1157,6 +1157,10 @@ void StubCodeCompiler::GenerateFfiCallTrampolineStub() {
   assembler->Ret();
 }
 
+void StubCodeCompiler::GenerateInterpretedFfiCallbackTrampolineStub() {
+  __ Breakpoint();  // currently only used in ARM64 runtimes.
+}
+
 void StubCodeCompiler::GenerateFixAllocationStubTargetStub() {
   __ Load(CODE_REG,
           Address(THR, target::Thread::fix_allocation_stub_code_offset()));
