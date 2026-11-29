@@ -1039,6 +1039,22 @@ void SimdOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
     case SimdOpInstr::kFloat32x4ToInt32x4:
       __ MoveUnboxedSimd128(locs()->out(0).fpu_reg(), locs()->in(0).fpu_reg());
       break;
+    case SimdOpInstr::kInt32x4Equal:
+    case SimdOpInstr::kInt32x4NotEqual:
+    case SimdOpInstr::kInt32x4Shl:
+    case SimdOpInstr::kInt32x4ShrS:
+    case SimdOpInstr::kInt32x4AndNot:
+    case SimdOpInstr::kInt32x4Splat:
+    case SimdOpInstr::kInt32x4AnyTrue:
+    case SimdOpInstr::kInt32x4AllTrue:
+    case SimdOpInstr::kInt32x4Not:
+    case SimdOpInstr::kInt32x4WithX:
+    case SimdOpInstr::kInt32x4WithY:
+    case SimdOpInstr::kInt32x4WithZ:
+    case SimdOpInstr::kInt32x4WithW:
+      // TODO(loong64): new SimdOps added in Dart 3.14, not implemented yet.
+      UNREACHABLE();
+      break;
     case SimdOpInstr::kIllegalSimdOp:
       UNREACHABLE();
       break;
@@ -5346,46 +5362,6 @@ void DoubleToSmiInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
   const Register result = locs()->out(0).reg();
   EmitDoubleToIntegerConversion(compiler, MethodRecognizer::kDoubleToInteger,
                                 value, result, deopt);
-}
-
-LocationSummary* FloatCompareInstr::MakeLocationSummary(Zone* zone,
-                                                        bool opt) const {
-  const intptr_t kNumInputs = 2;
-  const intptr_t kNumTemps = 0;
-  LocationSummary* result = new (zone)
-      LocationSummary(zone, kNumInputs, kNumTemps, LocationSummary::kNoCall);
-  result->set_in(0, Location::RequiresFpuRegister());
-  result->set_in(1, Location::RequiresFpuRegister());
-  result->set_out(0, Location::RequiresRegister());
-  return result;
-}
-
-void FloatCompareInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
-  const FRegister lhs = locs()->in(0).fpu_reg();
-  const FRegister rhs = locs()->in(1).fpu_reg();
-  const Register result = locs()->out(0).reg();
-
-  switch (op_kind()) {
-    case Token::kEQ:
-      __ fcmp_ceq_s(lhs, rhs);
-      break;
-    case Token::kLT:
-      __ fcmp_clt_s(lhs, rhs);
-      break;
-    case Token::kLTE:
-      __ fcmp_cle_s(lhs, rhs);
-      break;
-    case Token::kGT:
-      __ fcmp_clt_s(rhs, lhs);
-      break;
-    case Token::kGTE:
-      __ fcmp_cle_s(rhs, lhs);
-      break;
-    default:
-      UNREACHABLE();
-  }
-  __ movcf2gr(result);
-  __ sub_d(result, ZR, result);
 }
 
 LocationSummary* MathMinMaxInstr::MakeLocationSummary(Zone* zone,
