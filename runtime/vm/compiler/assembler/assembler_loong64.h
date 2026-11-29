@@ -2002,6 +2002,11 @@ class Assembler : public AssemblerBase {
   void and_(Register rd, Register rj, Register rk) { EmitRegRegReg(kAnd, rd, rj, rk); }
   void or_(Register rd, Register rj, Register rk) { EmitRegRegReg(kOr, rd, rj, rk); }
   void xor_(Register rd, Register rj, Register rk) { EmitRegRegReg(kXor, rd, rj, rk); }
+  void nor(Register rd, Register rj, Register rk) { EmitRegRegReg(kNor, rd, rj, rk); }
+  void andn(Register rd, Register rj, Register rk) { EmitRegRegReg(kAndn, rd, rj, rk); }
+  void sll_w(Register rd, Register rj, Register rk) { EmitRegRegReg(kSllW, rd, rj, rk); }
+  void srl_w(Register rd, Register rj, Register rk) { EmitRegRegReg(kSrlW, rd, rj, rk); }
+  void sra_w(Register rd, Register rj, Register rk) { EmitRegRegReg(kSraW, rd, rj, rk); }
   void sll_d(Register rd, Register rj, Register rk) { EmitRegRegReg(kSllD, rd, rj, rk); }
   void srl_d(Register rd, Register rj, Register rk) { EmitRegRegReg(kSrlD, rd, rj, rk); }
   void sra_d(Register rd, Register rj, Register rk) { EmitRegRegReg(kSraD, rd, rj, rk); }
@@ -2102,6 +2107,11 @@ class Assembler : public AssemblerBase {
   static constexpr uint32_t kAnd = 0x00148000;
   static constexpr uint32_t kOr = 0x00150000;
   static constexpr uint32_t kXor = 0x00158000;
+  static constexpr uint32_t kNor = 0x00160000;
+  static constexpr uint32_t kAndn = 0x00168000;
+  static constexpr uint32_t kSllW = 0x00170000;
+  static constexpr uint32_t kSrlW = 0x00178000;
+  static constexpr uint32_t kSraW = 0x00180000;
   static constexpr uint32_t kSllD = 0x00188000;
   static constexpr uint32_t kSrlD = 0x00190000;
   static constexpr uint32_t kSraD = 0x00198000;

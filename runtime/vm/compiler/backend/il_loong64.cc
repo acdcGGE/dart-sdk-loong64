@@ -396,12 +396,138 @@ static void EmitInt32x4BinaryOp(FlowGraphCompiler* compiler,
       case SimdOpInstr::kInt32x4BitXor:
         __ xor_(TMP, TMP, TMP2);
         break;
+      case SimdOpInstr::kInt32x4AndNot:
+        __ andn(TMP, TMP, TMP2);
+        break;
+      case SimdOpInstr::kInt32x4Equal:
+        __ xor_(TMP, TMP, TMP2);
+        __ sltu(TMP, ZR, TMP);
+        __ xori(TMP, TMP, 1);
+        __ sub_d(TMP, ZR, TMP);
+        break;
+      case SimdOpInstr::kInt32x4NotEqual:
+        __ xor_(TMP, TMP, TMP2);
+        __ sltu(TMP, ZR, TMP);
+        __ sub_d(TMP, ZR, TMP);
+        break;
       default:
         UNREACHABLE();
     }
     __ Store(TMP, SimdSlot(SimdLane32Offset(kSimdResultOffset, lane)),
              compiler::kFourBytes);
   }
+  LoadSimdResult(compiler, out);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4Shift(FlowGraphCompiler* compiler, SimdOpInstr* instr) {
+  const FpuRegister out = instr->locs()->out(0).fpu_reg();
+  const FpuRegister value = instr->locs()->in(0).fpu_reg();
+  const Register shift = instr->locs()->in(1).reg();
+
+  ReserveSimdScratch(compiler);
+  __ StoreQ(value, SimdSlot(kSimdSlot0Offset));
+  for (intptr_t lane = 0; lane < 4; lane++) {
+    __ Load(TMP, SimdSlot(SimdLane32Offset(kSimdSlot0Offset, lane)),
+            compiler::kFourBytes);
+    switch (instr->kind()) {
+      case SimdOpInstr::kInt32x4Shl:
+        __ sll_w(TMP, TMP, shift);
+        break;
+      case SimdOpInstr::kInt32x4ShrS:
+        __ sra_w(TMP, TMP, shift);
+        break;
+      default:
+        UNREACHABLE();
+    }
+    __ Store(TMP, SimdSlot(SimdLane32Offset(kSimdResultOffset, lane)),
+             compiler::kFourBytes);
+  }
+  LoadSimdResult(compiler, out);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4Splat(FlowGraphCompiler* compiler, SimdOpInstr* instr) {
+  const FpuRegister out = instr->locs()->out(0).fpu_reg();
+  const Register value = instr->locs()->in(0).reg();
+
+  ReserveSimdScratch(compiler);
+  for (intptr_t lane = 0; lane < 4; lane++) {
+    __ Store(value, SimdSlot(SimdLane32Offset(kSimdResultOffset, lane)),
+             compiler::kFourBytes);
+  }
+  LoadSimdResult(compiler, out);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4Not(FlowGraphCompiler* compiler, SimdOpInstr* instr) {
+  const FpuRegister out = instr->locs()->out(0).fpu_reg();
+  const FpuRegister value = instr->locs()->in(0).fpu_reg();
+
+  ReserveSimdScratch(compiler);
+  __ StoreQ(value, SimdSlot(kSimdSlot0Offset));
+  for (intptr_t lane = 0; lane < 4; lane++) {
+    __ Load(TMP, SimdSlot(SimdLane32Offset(kSimdSlot0Offset, lane)),
+            compiler::kFourBytes);
+    __ nor(TMP, TMP, ZR);
+    __ Store(TMP, SimdSlot(SimdLane32Offset(kSimdResultOffset, lane)),
+             compiler::kFourBytes);
+  }
+  LoadSimdResult(compiler, out);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4AnyTrue(FlowGraphCompiler* compiler,
+                               SimdOpInstr* instr) {
+  const Register out = instr->locs()->out(0).reg();
+  const FpuRegister value = instr->locs()->in(0).fpu_reg();
+
+  ReserveSimdScratch(compiler);
+  __ StoreQ(value, SimdSlot(kSimdSlot0Offset));
+  __ Load(TMP, SimdSlot(SimdLane32Offset(kSimdSlot0Offset, 0)),
+          compiler::kFourBytes);
+  for (intptr_t lane = 1; lane < 4; lane++) {
+    __ Load(TMP2, SimdSlot(SimdLane32Offset(kSimdSlot0Offset, lane)),
+            compiler::kFourBytes);
+    __ or_(TMP, TMP, TMP2);
+  }
+  __ Store(TMP, SimdSlot(kSimdResultOffset), compiler::kFourBytes);
+  LoadBoolFromMask(compiler, out, kSimdResultOffset);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4AllTrue(FlowGraphCompiler* compiler,
+                               SimdOpInstr* instr) {
+  const Register out = instr->locs()->out(0).reg();
+  const FpuRegister value = instr->locs()->in(0).fpu_reg();
+
+  ReserveSimdScratch(compiler);
+  __ StoreQ(value, SimdSlot(kSimdSlot0Offset));
+  __ LoadImmediate(TMP, 1);
+  for (intptr_t lane = 0; lane < 4; lane++) {
+    __ Load(TMP2, SimdSlot(SimdLane32Offset(kSimdSlot0Offset, lane)),
+            compiler::kFourBytes);
+    __ sltu(TMP2, ZR, TMP2);
+    __ and_(TMP, TMP, TMP2);
+  }
+  __ Store(TMP, SimdSlot(kSimdResultOffset), compiler::kFourBytes);
+  LoadBoolFromMask(compiler, out, kSimdResultOffset);
+  ReleaseSimdScratch(compiler);
+}
+
+static void EmitInt32x4WithLane(FlowGraphCompiler* compiler,
+                                SimdOpInstr* instr) {
+  const intptr_t lane =
+      Float32x4LaneFromKind(instr->kind(), SimdOpInstr::kInt32x4WithX);
+  const FpuRegister out = instr->locs()->out(0).fpu_reg();
+  const FpuRegister value = instr->locs()->in(0).fpu_reg();
+  const Register replacement = instr->locs()->in(1).reg();
+
+  ReserveSimdScratch(compiler);
+  __ StoreQ(value, SimdSlot(kSimdSlot0Offset));
+  CopySimdSlot(compiler, kSimdResultOffset, kSimdSlot0Offset);
+  __ Store(replacement, SimdSlot(SimdLane32Offset(kSimdResultOffset, lane)),
+           compiler::kFourBytes);
   LoadSimdResult(compiler, out);
   ReleaseSimdScratch(compiler);
 }
@@ -1041,19 +1167,30 @@ void SimdOpInstr::EmitNativeCode(FlowGraphCompiler* compiler) {
       break;
     case SimdOpInstr::kInt32x4Equal:
     case SimdOpInstr::kInt32x4NotEqual:
+    case SimdOpInstr::kInt32x4AndNot:
+      EmitInt32x4BinaryOp(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4Shl:
     case SimdOpInstr::kInt32x4ShrS:
-    case SimdOpInstr::kInt32x4AndNot:
+      EmitInt32x4Shift(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4Splat:
+      EmitInt32x4Splat(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4AnyTrue:
+      EmitInt32x4AnyTrue(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4AllTrue:
+      EmitInt32x4AllTrue(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4Not:
+      EmitInt32x4Not(compiler, this);
+      break;
     case SimdOpInstr::kInt32x4WithX:
     case SimdOpInstr::kInt32x4WithY:
     case SimdOpInstr::kInt32x4WithZ:
     case SimdOpInstr::kInt32x4WithW:
-      // TODO(loong64): new SimdOps added in Dart 3.14, not implemented yet.
-      UNREACHABLE();
+      EmitInt32x4WithLane(compiler, this);
       break;
     case SimdOpInstr::kIllegalSimdOp:
       UNREACHABLE();

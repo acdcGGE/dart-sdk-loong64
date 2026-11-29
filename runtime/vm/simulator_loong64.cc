@@ -413,6 +413,12 @@ void Simulator::ExecuteNoTrace() {
           case 43:  // xor: 0x00158000
             set_xreg(static_cast<Register>(rd), val_rj ^ val_rk);
             break;
+          case 44:  // nor: 0x00160000
+            set_xreg(static_cast<Register>(rd), ~(val_rj | val_rk));
+            break;
+          case 45:  // andn: 0x00168000
+            set_xreg(static_cast<Register>(rd), val_rj & ~val_rk);
+            break;
           case 46:  // sll.w: 0x00170000
             set_xreg(static_cast<Register>(rd), static_cast<int32_t>(static_cast<uint32_t>(val_rj) << (val_rk & 0x1f)));
             break;
