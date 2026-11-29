@@ -17,6 +17,7 @@ extension on _Architecture {
         return 4;
       case _Architecture.arm64:
       case _Architecture.arm64e:
+      case _Architecture.loong64:
       case _Architecture.x64:
       case _Architecture.riscv64:
         return 8;
