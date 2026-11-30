@@ -21387,13 +21387,13 @@ static constexpr dart::compiler::target::word
 static constexpr dart::compiler::target::word AOT_Heap_kNewAllocatableSize =
     0x40000;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kMonomorphicEntryOffsetJIT = 0x6;
+    AOT_Instructions_kMonomorphicEntryOffsetJIT = 0x8;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kPolymorphicEntryOffsetJIT = 0x2c;
+    AOT_Instructions_kPolymorphicEntryOffsetJIT = 0x3c;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kMonomorphicEntryOffsetAOT = 0x6;
+    AOT_Instructions_kMonomorphicEntryOffsetAOT = 0x8;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kPolymorphicEntryOffsetAOT = 0x12;
+    AOT_Instructions_kPolymorphicEntryOffsetAOT = 0x18;
 static constexpr dart::compiler::target::word
     AOT_Instructions_kBarePayloadAlignment = 0x4;
 static constexpr dart::compiler::target::word
@@ -29009,13 +29009,13 @@ static constexpr dart::compiler::target::word
 static constexpr dart::compiler::target::word AOT_Heap_kNewAllocatableSize =
     0x40000;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kMonomorphicEntryOffsetJIT = 0x6;
+    AOT_Instructions_kMonomorphicEntryOffsetJIT = 0x8;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kPolymorphicEntryOffsetJIT = 0x2c;
+    AOT_Instructions_kPolymorphicEntryOffsetJIT = 0x3c;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kMonomorphicEntryOffsetAOT = 0x6;
+    AOT_Instructions_kMonomorphicEntryOffsetAOT = 0x8;
 static constexpr dart::compiler::target::word
-    AOT_Instructions_kPolymorphicEntryOffsetAOT = 0x12;
+    AOT_Instructions_kPolymorphicEntryOffsetAOT = 0x18;
 static constexpr dart::compiler::target::word
     AOT_Instructions_kBarePayloadAlignment = 0x4;
 static constexpr dart::compiler::target::word
